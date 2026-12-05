@@ -53,6 +53,11 @@
     if (!m) return String(iso || "—");
     return m[1] + "." + m[2] + "." + m[3] + " " + m[4] + ":" + m[5];
   }
+  function stampMs(ms) {
+    var d = new Date(Number(ms) || 0);
+    if (isNaN(d.getTime())) return "—";
+    return d.getFullYear() + "." + p2(d.getMonth() + 1) + "." + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
   function b64url(s) {
     var bin = unescape(encodeURIComponent(s));
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -968,7 +973,7 @@
     if (window.AkkSync.configured()) {
       c1.appendChild(kv("상태", st.phase === "ok" ? (st.live ? "연결됨 · 실시간" : "연결됨") : st.phase === "syncing" ? "맞추는 중…" : "연결됨 (오프라인)", st.phase === "ok" ? "ok" : ""));
       c1.appendChild(kv("방 번호", window.AkkSync.roomShort() + "…", "mono"));
-      if (st.last) c1.appendChild(kv("마지막 동기화", stamp(new Date(st.last).toISOString())));
+      if (st.last) c1.appendChild(kv("마지막 동기화", stampMs(st.last)));
       c1.appendChild(kv("보낼 기록", st.pending ? st.pending + "건" : "없음"));
       var r1 = el("div", "set-acts");
       var b1 = btn("지금 동기화");
