@@ -468,6 +468,31 @@
   .wiz-field{margin-top:4px}
   .wiz-lbl{display:block;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
 
+
+  /* ---------- 결제문자 자동입력 마법사 ---------- */
+  .sms-dots{display:flex;align-items:center;gap:6px;margin-top:12px}
+  .sms-dot{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .sms-dot-n{
+    width:20px;height:20px;border-radius:50%;border:1px solid var(--rule);
+    display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;font-weight:700;color:var(--muted);background:var(--sheet)
+  }
+  .sms-dot-t{font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
+  .sms-dot.now .sms-dot-n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .sms-dot.now .sms-dot-t{color:var(--ink);font-weight:700}
+  .sms-dot.past .sms-dot-n{background:rgba(180,136,75,.16);border-color:rgba(180,136,75,.5);color:var(--gold-deep)}
+  .sms-dot-line{flex:1 1 auto;height:1px;background:var(--rule);min-width:10px}
+  .sms-dot-line.past{background:rgba(180,136,75,.5)}
+  .sms-step{margin:2px 0 16px}
+  .sms-step-h{font-size:14px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+  .sms-step .wiz-steps{margin-top:8px}
+  .sms-lbl{font-size:10px;letter-spacing:.14em;color:var(--muted);margin:14px 0 0}
+  .sms-json{font-size:10px;line-height:1.55;white-space:pre-wrap;margin:6px 0 8px}
+  .sms-play{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--bg);margin:4px 0 12px}
+  .sms-result{font-size:12px;line-height:1.6;margin-top:10px;min-height:1px}
+  .sms-result.ok{color:var(--income)}
+  .sms-result.bad{color:var(--expense)}
+
   /* ---------- flow chart: 수입은 가운데선 위로, 지출은 아래로 ---------- */
   .flow .fcol{display:grid;grid-template-rows:1fr 1fr;justify-content:stretch;min-width:0}
   .flow .fup{align-self:end;margin:0 0 1px}
