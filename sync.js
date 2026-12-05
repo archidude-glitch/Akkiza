@@ -459,7 +459,7 @@
       .then(function () { return reconcile(); })
       .then(function () { return pushPending(); })
       .then(function () {
-        if (!st.err) st.phase = "ok";
+        if (st.err) st.phase = "off"; else st.phase = "ok";
         st.last = Date.now();
         return global.AkkDB.setMeta(LAST_KEY, st.last);
       })
