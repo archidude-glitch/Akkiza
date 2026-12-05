@@ -48,17 +48,17 @@
     border-bottom:1px solid var(--line);
   }
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .mark{width:34px;height:34px;flex:0 0 auto;display:block}
-  .mark .tile{fill:var(--card);stroke:var(--gold);stroke-width:1.15}
-  .mark .rules{stroke:var(--gold);stroke-width:.7;opacity:.30;fill:none}
-  .mark .glyph{stroke:var(--gold);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .mark.big{width:56px;height:56px}
+  .mark{width:34px;height:34px;flex:0 0 auto;display:block;border-radius:10px;object-fit:cover;background:#DFF3E7}
+  .mark.big{width:56px;height:56px;border-radius:16px}
   .word{min-width:0}
   .name{
     font-family:"Bodoni Moda","Times New Roman",serif;
     font-size:21px;line-height:1;letter-spacing:.055em;font-weight:600;
   }
-  .tagline{font-size:9.5px;letter-spacing:.19em;color:var(--muted);margin-top:4px;white-space:nowrap}
+  .tagline{
+    font-size:10px;line-height:1.3;letter-spacing:.01em;color:var(--muted);
+    margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+  }
   .net{text-align:right;line-height:1.2;min-width:0}
   .net-k{display:block;font-size:9.5px;letter-spacing:.13em;color:var(--muted);white-space:nowrap}
   .net-v{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.01em;margin-top:3px;white-space:nowrap}

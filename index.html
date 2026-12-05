@@ -4,32 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#16233A" />
-<meta name="description" content="Akkiza · 함께 쓰는 가계부. 폰에 먼저 저장하고, 원하면 가족의 구글 시트와 연결합니다." />
+<meta name="theme-color" content="#EAF6EF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#12161F" media="(prefers-color-scheme: dark)" />
+<meta name="description" content="MoaDude · 부부·가족이 함께 쓰는 가계부. 폰에 먼저 저장하고, 원하면 가족의 구글 시트와 연결합니다." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Akkiza" />
+<meta name="apple-mobile-web-app-title" content="MoaDude" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-<title>Akkiza · 함께 쓰는 가계부</title>
-<link rel="stylesheet" href="./style.css?v=1.0.1" />
+<title>MoaDude · 부부·가족 공유 가계부</title>
+<link rel="stylesheet" href="./style.css?v=1.0.2" />
 </head>
 <body>
 <div class="app">
 
   <header class="top">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-        <rect class="tile" x="1" y="1" width="42" height="42" rx="13"/>
-        <g class="rules"><path d="M8 15.5h28M8 22h28M8 28.5h28"/></g>
-        <g class="glyph">
-          <path d="M14.8 31.8C16.8 24.2 19.2 17.4 22 13.6"/>
-          <path d="M22 13.6 29.3 31.8"/>
-          <path d="M19.2 24.7h7.4"/>
-        </g>
-      </svg>
+      <img class="mark" src="icons/icon-192.png?v=1.0.2" width="34" height="34" alt="" aria-hidden="true" decoding="async" />
       <div class="word">
-        <div class="name">Akkiza</div>
-        <div class="tagline">함께 쓰는 가계부</div>
+        <div class="name">MoaDude</div>
+        <div class="tagline">부부가 함께 모으고 아끼는 절약</div>
       </div>
     </div>
     <div class="net">
@@ -167,7 +160,7 @@
         </div>
       </div>
 
-      <a class="csv" id="csvLink" download="akkiza.csv" role="button">
+      <a class="csv" id="csvLink" download="moadude.csv" role="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
         CSV 내보내기
       </a>
@@ -240,9 +233,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./db.js?v=1.0.1"></script>
-<script src="./sync.js?v=1.0.1"></script>
-<script src="./wizard.js?v=1.0.1"></script>
-<script src="./app.js?v=1.0.1"></script>
+<script src="./db.js?v=1.0.2"></script>
+<script src="./sync.js?v=1.0.2"></script>
+<script src="./wizard.js?v=1.0.2"></script>
+<script src="./app.js?v=1.0.2"></script>
 </body>
 </html>

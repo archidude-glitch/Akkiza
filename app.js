@@ -1,10 +1,10 @@
-/* Akkiza · 화면과 기록 로직
+/* MoaDude · 화면과 기록 로직
  * 폰 안(IndexedDB)에 먼저 저장하고, 구글 시트를 연결하면 가족과 함께 쓴다.
  */
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.1";
+  var APP_VERSION = "1.0.2";
   var TEMPLATE_ID = "19nYCMeI3tGZf0H2gqNhCcUsT1ZpAqxYu0fXqJtz0e90";
   var SINCE = "2026-01-01";
 
@@ -902,7 +902,7 @@
     } catch (e) {
       a.removeAttribute("href");
     }
-    a.setAttribute("download", "akkiza_" + tag + ".csv");
+    a.setAttribute("download", "moadude_" + tag + ".csv");
   }
 
   function csvCell(v) {
@@ -1157,7 +1157,7 @@
       });
     }
     if (navigator.share) {
-      navigator.share({ title: "Akkiza 가족 장부", text: "우리 집 가계부에 함께 기록해요.", url: link })
+      navigator.share({ title: "MoaDude 가족 장부", text: "우리 집 가계부에 함께 기록해요.", url: link })
         .catch(function (e) {
           if (e && e.name === "AbortError") return;   /* 사용자가 공유를 닫음 */
           copyFallback();

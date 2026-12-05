@@ -1,4 +1,4 @@
-/* Akkiza · IndexedDB 저장소
+/* MoaDude · IndexedDB 저장소
  *
  * tx     : 가계부 기록 (id 기준). 삭제는 is_deleted = 1 로 남겨 시트와 이력을 맞춘다.
  * meta   : 설정·구성원·동기화 상태 같은 작은 값들 (k, v)

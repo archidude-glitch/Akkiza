@@ -1,6 +1,6 @@
-# Akkiza · 함께 쓰는 가계부
+# MoaDude · 가족 공유 가계부
 
-폰에 먼저 저장하고, 원할 때만 가족의 구글 시트와 연결하는 가계부입니다.
+부부가 함께 모으고 아끼는 절약 — 폰에 먼저 저장하고, 원할 때만 가족의 구글 시트와 연결하는 가계부입니다.
 설치형 웹앱(PWA)이라 홈 화면에 앱처럼 추가되고, 인터넷이 없어도 기록·결산이 됩니다.
 
 - 기록: 지출/수입 · 분류 · 결제수단 · 고정비 · 누가 기록했는지
@@ -20,7 +20,7 @@
 
 | 단계 | 하는 일 |
 | --- | --- |
-| 1 | **구글 시트 사본 만들기** — [Akkiza 장부 템플릿](https://docs.google.com/spreadsheets/d/19nYCMeI3tGZf0H2gqNhCcUsT1ZpAqxYu0fXqJtz0e90/copy) 사본이 내 드라이브에 저장됩니다. |
+| 1 | **구글 시트 사본 만들기** — [MoaDude 장부 템플릿](https://docs.google.com/spreadsheets/d/19nYCMeI3tGZf0H2gqNhCcUsT1ZpAqxYu0fXqJtz0e90/copy) 사본이 내 드라이브에 저장됩니다. |
 | 2 | **Apps Script 코드 복사 & 배포** — 이 가구 전용 토큰(`akkz_…`)이 들어간 코드를 원터치 복사 → 시트의 확장 프로그램 → Apps Script 에 붙여넣고 배포(웹 앱 · 실행: 나 · 액세스: 모든 사용자). |
 | 3 | **웹 앱 URL 연결 & 초대** — `…/exec` 주소를 붙여넣고 연결 테스트. 성공하면 **초대 링크**(`#connect=…`)가 만들어져 배우자·가족에게 보낼 수 있습니다. |
 | 4 | **(선택) 카드 문자 자동입력** — 갤럭시 MacroDroid에서 쓸 웹훅 URL·JSON 본문 복사와 3줄 안내. |
@@ -64,6 +64,8 @@ icons/                앱 아이콘
 
 `main` 브랜치 루트를 그대로 올리면 됩니다. Settings → Pages → Source: `Deploy from a branch` → `main` / `/ (root)`.
 `.nojekyll` 이 있어 밑줄로 시작하는 파일도 그대로 제공됩니다.
+저장소 이름이 `Akkiza`라서 주소(`https://<아이디>.github.io/Akkiza/`)는 그대로이고, 앱에 보이는 이름만 **MoaDude** 입니다.
+(IndexedDB `akkiza`, `akkiza_v1` 키, Apps Script `service: "akkiza"`, `akkz_` 토큰 접두사는 이미 배포된 데이터·시트와 호환되도록 일부러 바꾸지 않았습니다.)
 
 ## 라이선스
 
