@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.0.1";
   var TEMPLATE_ID = "19nYCMeI3tGZf0H2gqNhCcUsT1ZpAqxYu0fXqJtz0e90";
   var SINCE = "2026-01-01";
 
