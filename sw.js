@@ -5,16 +5,16 @@
  * - 구글 시트로 보내는 POST 는 건드리지 않고 네트워크로 그대로 보낸다.
  * - 새 버전은 조용히 기다렸다가 설정의 [새 버전 적용]을 눌렀을 때만 갈아끼운다.
  */
-var CACHE_NAME = "akkiza-v1.0.0";
+var CACHE_NAME = "akkiza-v1.0.1";
 
 var SHELL = [
   "./",
   "./index.html",
-  "./style.css?v=1.0.0",
-  "./db.js?v=1.0.0",
-  "./sync.js?v=1.0.0",
-  "./wizard.js?v=1.0.0",
-  "./app.js?v=1.0.0",
+  "./style.css?v=1.0.1",
+  "./db.js?v=1.0.1",
+  "./sync.js?v=1.0.1",
+  "./wizard.js?v=1.0.1",
+  "./app.js?v=1.0.1",
   "./apps_script.gs",
   "./manifest.webmanifest",
   "./icons/icon-192.png",

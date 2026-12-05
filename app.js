@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.0";
+  var APP_VERSION = "1.0.1";
   var TEMPLATE_ID = "YOUR_SHEET_ID";
   var SINCE = "2026-01-01";
 
