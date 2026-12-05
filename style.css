@@ -56,8 +56,8 @@
     font-size:21px;line-height:1;letter-spacing:.055em;font-weight:600;
   }
   .tagline{
-    font-size:10px;line-height:1.3;letter-spacing:.01em;color:var(--muted);
-    margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+    font-size:10.5px;line-height:1.3;letter-spacing:.01em;color:var(--muted);
+    margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
   }
   .net{text-align:right;line-height:1.2;min-width:0}
   .net-k{display:block;font-size:9.5px;letter-spacing:.13em;color:var(--muted);white-space:nowrap}
