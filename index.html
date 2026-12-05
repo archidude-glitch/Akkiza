@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#16233A" />
+<meta name="description" content="Akkiza · 함께 쓰는 가계부. 폰에 먼저 저장하고, 원하면 가족의 구글 시트와 연결합니다." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Akkiza" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<title>Akkiza · 함께 쓰는 가계부</title>
+<link rel="stylesheet" href="./style.css?v=1.0.0" />
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <rect class="tile" x="1" y="1" width="42" height="42" rx="13"/>
+        <g class="rules"><path d="M8 15.5h28M8 22h28M8 28.5h28"/></g>
+        <g class="glyph">
+          <path d="M14.8 31.8C16.8 24.2 19.2 17.4 22 13.6"/>
+          <path d="M22 13.6 29.3 31.8"/>
+          <path d="M19.2 24.7h7.4"/>
+        </g>
+      </svg>
+      <div class="word">
+        <div class="name">Akkiza</div>
+        <div class="tagline">함께 쓰는 가계부</div>
+      </div>
+    </div>
+    <div class="net">
+      <span class="net-k" id="netK">이번 달 순액</span>
+      <span class="net-v" id="netV">₩0</span>
+    </div>
+  </header>
+
+  <div class="syncbar">
+    <button type="button" class="sync-pill" id="syncPill" aria-live="polite" aria-label="저장 상태">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="syncText">이 기기에 저장 중</span>
+    </button>
+    <button type="button" class="sync-refresh" id="syncRefresh" aria-label="가족 장부와 새로고침" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.5v4.6h-4.6"/></svg>
+      <span>새로고침</span>
+    </button>
+  </div>
+
+  <main>
+    <section class="tab on" id="tab-record" role="tabpanel" aria-label="기록">
+      <div class="rec">
+        <div class="panel">
+          <div class="row-b">
+            <label class="datewrap">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10.2h17M8 3v4M16 3v4"/></svg>
+              <span id="dateLabel">오늘</span>
+              <input type="date" id="dateInput" class="date-native" aria-label="날짜 선택" />
+            </label>
+            <div class="quick">
+              <button type="button" class="qbtn" id="qToday">오늘</button>
+              <button type="button" class="qbtn" id="qYest">어제</button>
+            </div>
+          </div>
+
+          <div class="kindline">
+            <div class="seg" id="kindSeg" role="group" aria-label="지출 또는 수입">
+              <button type="button" data-kind="expense" class="on" aria-pressed="true">지출</button>
+              <button type="button" data-kind="income" aria-pressed="false">수입</button>
+            </div>
+          </div>
+
+          <div class="amount" id="amountRow">
+            <span class="cur">₩</span>
+            <span class="v zero" id="amountVal">0</span>
+          </div>
+          <div class="keypad" id="keypad" aria-label="금액 입력"></div>
+        </div>
+
+        <div class="side">
+          <div class="panel">
+            <div class="fld">
+              <div class="lbl">분류</div>
+              <div class="chips" id="catChips"></div>
+            </div>
+            <div class="fld">
+              <div class="lbl">결제수단</div>
+              <div class="chips" id="payChips"></div>
+            </div>
+            <div class="fld row-b fixedrow" id="fixedRow">
+              <span class="lbl" style="margin:0">고정비</span>
+              <label class="switch">
+                <input type="checkbox" id="fixedTgl" />
+                <span class="track" aria-hidden="true"></span>
+              </label>
+            </div>
+            <div class="fld">
+              <div class="lbl">메모</div>
+              <input type="text" class="memo" id="memoInput" maxlength="120" autocomplete="off" placeholder="한 줄 메모 (선택)" />
+            </div>
+            <div class="fld">
+              <div class="lbl">누가 기록? <span class="req" id="whoHint">필수</span></div>
+              <div class="chips" id="whoChips"></div>
+            </div>
+
+            <div class="dup" id="dupBanner" hidden>
+              <div class="dup-t">이번 달 같은 고정비가 있어요.</div>
+              <div class="dup-acts">
+                <button type="button" class="btn-s" id="dupCancel">취소</button>
+                <button type="button" class="btn-s primary" id="dupGo">그래도 기록</button>
+              </div>
+            </div>
+
+            <button type="button" class="save" id="saveBtn" disabled>기록하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-list" role="tabpanel" aria-label="내역">
+      <div class="listhead">
+        <span class="lh-t">내역</span>
+        <span class="lh-c" id="listCount"></span>
+      </div>
+      <div id="listBody"></div>
+      <div class="empty" id="listEmpty" hidden>
+        <div id="emptyMark"></div>
+        <p class="e-t">아직 기록이 없어요</p>
+        <p class="e-s">쓴 돈 한 건부터 남겨 보세요. 가족과 연결하면 같은 장부에 함께 쌓입니다.</p>
+        <button type="button" class="btn-s primary" id="emptyGo">기록하러 가기</button>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-report" role="tabpanel" aria-label="결산">
+      <div class="rep-head">
+        <div class="seg per" id="perSeg" role="group" aria-label="기간 단위">
+          <button type="button" data-p="month" class="on">월</button>
+          <button type="button" data-p="quarter">분기</button>
+          <button type="button" data-p="half">반기</button>
+          <button type="button" data-p="year">연</button>
+        </div>
+        <div class="pnav">
+          <button type="button" class="navbtn" id="repPrev" aria-label="이전 기간">‹</button>
+          <span class="plab" id="repLabel">2026년 12월</span>
+          <button type="button" class="navbtn" id="repNext" aria-label="다음 기간">›</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="k">수입</div><div class="v inc" id="mvIncome">₩0</div><div class="d" id="mdIncome"></div></div>
+        <div class="metric"><div class="k">지출</div><div class="v exp" id="mvExpense">₩0</div><div class="d" id="mdExpense"></div></div>
+        <div class="metric"><div class="k">순액</div><div class="v" id="mvNet">₩0</div><div class="d" id="mdNet"></div></div>
+      </div>
+
+      <div class="rep-grid">
+        <div class="panel">
+          <div class="ph"><span class="ph-t">분류별 지출</span><span class="ph-s" id="catTotal"></span></div>
+          <div id="catBars"></div>
+        </div>
+        <div class="panel">
+          <div class="ph"><span class="ph-t" id="flowTitle">일별 흐름</span><span class="ph-s">수입 <i class="dot inc"></i> 지출 <i class="dot exp"></i></span></div>
+          <div class="flow" id="flow"></div>
+          <div class="flabs" id="flowLabs"></div>
+          <div class="frange" id="flowRange"></div>
+        </div>
+      </div>
+
+      <a class="csv" id="csvLink" download="akkiza.csv" role="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+        CSV 내보내기
+      </a>
+      <p class="note">기록은 이 폰에 먼저 저장되고, 가족 시트를 연결하면 함께 쌓입니다.<br />시트에서 불러올 때는 <b>2026년 1월 1일 이후</b> 내역만 가져옵니다.</p>
+    </section>
+
+    <section class="tab" id="tab-settings" role="tabpanel" aria-label="설정">
+      <div class="listhead">
+        <span class="lh-t">설정</span>
+      </div>
+      <div class="set" id="setBody"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist" aria-label="화면 이동">
+    <div class="in">
+      <button type="button" class="tabbtn on" data-tab="record" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>
+        <span>기록</span>
+      </button>
+      <button type="button" class="tabbtn" data-tab="list" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span>내역</span>
+      </button>
+      <button type="button" class="tabbtn" data-tab="report" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-8M12 19V5M19 19v-5"/></svg>
+        <span>결산</span>
+      </button>
+      <button type="button" class="tabbtn" data-tab="settings" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2M12 18.5v2M4.6 7.8l1.7 1M17.7 15.2l1.7 1M4.6 16.2l1.7-1M17.7 8.8l1.7-1"/></svg>
+        <span>설정</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- 기록 상세 / 수정 -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="기록 상세">
+    <div class="grip" aria-hidden="true"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- 확인 (연결 해제 · 기록 지우기) -->
+<div class="sheet-wrap" id="askWrap" hidden>
+  <div class="sheet-bg" id="askBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="확인">
+    <div class="grip" aria-hidden="true"></div>
+    <div id="askBody"></div>
+  </div>
+</div>
+
+<!-- 초대 링크로 합류 -->
+<div class="sheet-wrap" id="joinWrap" hidden>
+  <div class="sheet-bg" id="joinBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="가족 장부 합류">
+    <div class="grip" aria-hidden="true"></div>
+    <div id="joinBody"></div>
+  </div>
+</div>
+
+<!-- 가족 추가 마법사 -->
+<div class="wiz" id="wizWrap" hidden>
+  <div class="wiz-box" role="dialog" aria-modal="true" aria-label="가족 추가 마법사">
+    <div id="wizBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./db.js?v=1.0.0"></script>
+<script src="./sync.js?v=1.0.0"></script>
+<script src="./wizard.js?v=1.0.0"></script>
+<script src="./app.js?v=1.0.0"></script>
+</body>
+</html>
