@@ -12,14 +12,14 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 <title>MoaDude · 부부·가족 공유 가계부</title>
-<link rel="stylesheet" href="./style.css?v=2.0.0" />
+<link rel="stylesheet" href="./style.css?v=2.1.0" />
 </head>
 <body>
 <div class="app">
 
   <header class="top">
     <div class="brand">
-      <img class="mark" src="icons/icon-192.png?v=2.0.0" width="34" height="34" alt="" aria-hidden="true" decoding="async" />
+      <img class="mark" src="icons/icon-192.png?v=2.1.0" width="34" height="34" alt="" aria-hidden="true" decoding="async" />
       <div class="word">
         <div class="name">MoaDude</div>
         <div class="tagline">부부가 함께 모으고 아끼는 절약</div>
@@ -231,11 +231,19 @@
   </div>
 </div>
 
+<!-- 결제문자 자동입력 설정 마법사 -->
+<div class="wiz" id="smsWrap" hidden>
+  <div class="wiz-box" role="dialog" aria-modal="true" aria-label="결제문자 자동입력 설정">
+    <div id="smsBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="./db.js?v=2.0.0"></script>
-<script src="./sync.js?v=2.0.0"></script>
-<script src="./wizard.js?v=2.0.0"></script>
-<script src="./app.js?v=2.0.0"></script>
+<script src="./db.js?v=2.1.0"></script>
+<script src="./sync.js?v=2.1.0"></script>
+<script src="./wizard.js?v=2.1.0"></script>
+<script src="./sms.js?v=2.1.0"></script>
+<script src="./app.js?v=2.1.0"></script>
 </body>
 </html>

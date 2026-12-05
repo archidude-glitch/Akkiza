@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "2.0.0";
+  var APP_VERSION = "2.1.0";
   var SINCE = "2026-01-01";
 
   var CATS = {
@@ -996,6 +996,24 @@
     c1.appendChild(add);
     box.appendChild(c1);
 
+    /* 1-2. 결제문자 자동입력 (갤럭시 MacroDroid) */
+    var cs = card("결제문자 자동입력");
+    var smsDone = window.AkkSms ? window.AkkSms.isDone() : false;
+    if (window.AkkSync.configured()) {
+      cs.appendChild(kv("상태", smsDone ? "연결 확인됨" : "설정 전", smsDone ? "ok" : ""));
+      var sb = btn(smsDone ? "📱 결제문자 자동입력 설정 · 다시 보기" : "📱 결제문자 자동입력 설정", "primary wide");
+      sb.addEventListener("click", function () { window.AkkSms.open(1); });
+      cs.appendChild(sb);
+      cs.appendChild(el("p", "set-note", "갤럭시에서 카드 결제 문자를 받으면 금액·가맹점을 읽어 이 장부에 자동으로 넣어 줍니다. 3단계로 설정하고, 마지막에 [연결 테스트]로 확인하세요."));
+    } else {
+      cs.appendChild(kv("상태", "가족 방을 연결하면 쓸 수 있어요"));
+      var sb2 = btn("📱 결제문자 자동입력 안내 보기", "wide");
+      sb2.addEventListener("click", function () { window.AkkSms.open(1); });
+      cs.appendChild(sb2);
+      cs.appendChild(el("p", "set-note", "결제문자 자동입력은 가족 방 장부에 기록을 넣는 기능이라, 먼저 가족 방을 만들어야 합니다. 혼자 쓸 때는 그냥 앱에 직접 기록하세요."));
+    }
+    box.appendChild(cs);
+
     /* 2. 구성원 */
     var c2 = card("가족 구성원");
     var chips = el("div", "chips");
@@ -1463,6 +1481,7 @@
       renderSync();
       refresh();
       registerSW();
+      if (window.AkkSms) window.AkkSms.loadState().then(function () { if (S.tab === "settings") renderSettings(); });
       return handleRoom();
     }).then(function (joined) {
       renderRecord();
