@@ -1083,7 +1083,7 @@
     var body = $("askBody");
     clear(body);
     body.appendChild(el("div", "sh-title", "가족 방 연결을 해제할까요?"));
-    body.appendChild(el("p", "set-note", "이 폰의 기록은 그대로 남고, 앞으로 가족 방과 주고받지 않습니다. 다시 연결하려면 초대 링크를 다시 여는지 [가족 방 관리]를 누르면 됩니다."));
+    body.appendChild(el("p", "set-note", "이 폰의 기록은 그대로 남고, 앞으로 가족 방과 주고받지 않습니다. 다시 연결하려면 받았던 초대 링크를 한 번 더 열어 주세요."));
     var row = el("div", "sh-acts");
     var no = btn("취소");
     no.addEventListener("click", closeAsk);
