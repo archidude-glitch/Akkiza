@@ -1,7 +1,7 @@
 {
-  "name": "Akkiza · 함께 쓰는 가계부",
-  "short_name": "Akkiza",
-  "description": "폰에 먼저 저장하는 가계부. 원할 때만 가족의 구글 시트와 연결해 함께 씁니다.",
+  "name": "MoaDude — 가족 공유 가계부",
+  "short_name": "MoaDude",
+  "description": "부부·가족이 함께 모으고 아끼는 가계부. 폰에 먼저 저장하고, 원할 때만 가족의 구글 시트와 연결해 함께 씁니다.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#F7F3EC",
-  "theme_color": "#16233A",
+  "background_color": "#DCF2E6",
+  "theme_color": "#EAF6EF",
   "categories": ["finance", "productivity", "utilities"],
   "icons": [
     {

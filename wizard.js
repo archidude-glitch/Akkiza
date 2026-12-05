@@ -1,4 +1,4 @@
-/* Akkiza · [가족 추가 (구글 시트 연동)] 단계별 마법사
+/* MoaDude · [가족 추가 (구글 시트 연동)] 단계별 마법사
  *
  * Step 1  빈 장부 시트 사본 만들기        (템플릿 사본 링크)
  * Step 2  Apps Script 코드 복사 & 배포    (이 가구 전용 토큰을 넣어 준다)
@@ -187,7 +187,7 @@
   }
 
   function step1(body) {
-    var p = el("p", "wiz-p", "아래 버튼을 누르면 「Akkiza 장부 템플릿」의 사본이 내 구글 드라이브에 만들어집니다. 원본은 바뀌지 않아요.");
+    var p = el("p", "wiz-p", "아래 버튼을 누르면 「MoaDude 장부 템플릿」의 사본이 내 구글 드라이브에 만들어집니다. 원본은 바뀌지 않아요.");
     body.appendChild(p);
 
     var a = el("a", "wiz-main");
