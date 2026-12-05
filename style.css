@@ -432,7 +432,7 @@
   .wdot{width:22px;height:3px;border-radius:99px;background:var(--line-strong)}
   .wdot.on{background:var(--gold)}
   .wdot.done{background:var(--gold);opacity:.45}
-  #wizBody{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%}
+  #wizBody,#smsBody{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:100%}
   .wiz-scroll{padding:18px 20px 8px;overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
   .wiz-p{font-size:13.5px;line-height:1.65;margin:0 0 14px}
   .wiz-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin:10px 0 0}
