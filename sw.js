@@ -1,20 +1,20 @@
 /* MoaDude · 서비스워커
  *
- * - 앱 셸(HTML·CSS·JS·아이콘·Apps Script 원문)을 미리 캐시해 인터넷이 없어도 열린다.
+ * - 앱 셸(HTML·CSS·JS·아이콘)을 미리 캐시해 인터넷이 없어도 열린다.
  * - 기기에 저장된 기록은 IndexedDB 에 있으므로 오프라인에서도 그대로 보인다.
- * - 구글 시트로 보내는 POST 는 건드리지 않고 네트워크로 그대로 보낸다.
+ * - Firebase(Firestore) 요청은 다른 출처(gstatic·googleapis)라 여기서 건드리지 않는다.
  * - 새 버전은 조용히 기다렸다가 설정의 [새 버전 적용]을 눌렀을 때만 갈아끼운다.
  */
-var CACHE_NAME = "akkiza-v1.0.2";
+var CACHE_NAME = "akkiza-v2.0.0";
 
 var SHELL = [
   "./",
   "./index.html",
-  "./style.css?v=1.0.2",
-  "./db.js?v=1.0.2",
-  "./sync.js?v=1.0.2",
-  "./wizard.js?v=1.0.2",
-  "./app.js?v=1.0.2",
+  "./style.css?v=2.0.0",
+  "./db.js?v=2.0.0",
+  "./sync.js?v=2.0.0",
+  "./wizard.js?v=2.0.0",
+  "./app.js?v=2.0.0",
   "./apps_script.gs",
   "./manifest.webmanifest",
   "./icons/icon-192.png",

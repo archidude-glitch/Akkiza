@@ -1,11 +1,10 @@
 /* MoaDude · 화면과 기록 로직
- * 폰 안(IndexedDB)에 먼저 저장하고, 구글 시트를 연결하면 가족과 함께 쓴다.
+ * 폰 안(IndexedDB)에 먼저 저장하고, 가족 방을 만들면 배우자와 실시간으로 함께 쓴다.
  */
 (function () {
   "use strict";
 
-  var APP_VERSION = "1.0.2";
-  var TEMPLATE_ID = "19nYCMeI3tGZf0H2gqNhCcUsT1ZpAqxYu0fXqJtz0e90";
+  var APP_VERSION = "2.0.0";
   var SINCE = "2026-01-01";
 
   var CATS = {
@@ -175,16 +174,16 @@
     pill.classList.remove("ok", "syncing", "off");
     var st = window.AkkSync.st;
     var cls = "off", s = "";
-    if (st.phase === "local") {
+    if (!window.AkkSync.configured()) {
       cls = "off";
-      s = "이 기기에 저장 중 · 시트 미연동";
+      s = "이 기기에 저장 중";
       if (st.pending) s += " (" + st.pending + "건)";
     } else if (st.phase === "syncing") {
       cls = "syncing";
-      s = "가족 장부와 맞추는 중…";
+      s = "가족 방과 맞추는 중…";
     } else if (st.phase === "ok") {
       cls = "ok";
-      s = "가족 장부 연결됨";
+      s = st.live ? "가족 방 연결됨 · 실시간" : "가족 방 연결됨";
       if (st.last) { var d = new Date(st.last); s += " · " + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
       if (st.pending > 0) s += " · 대기 " + st.pending + "건";
     } else {
@@ -194,7 +193,7 @@
     }
     pill.classList.add(cls);
     txt.textContent = s;
-    pill.setAttribute("aria-label", "구글 시트 연결 상태: " + s);
+    pill.setAttribute("aria-label", "가족 방 연결 상태: " + s);
     if (btn) {
       btn.hidden = !window.AkkSync.configured();
       btn.classList.toggle("spin", st.phase === "syncing");
@@ -497,7 +496,7 @@
       var cb = el("div", "confirm");
       cb.appendChild(el("p", "confirm-t", "이 기록을 장부에서 지울까요?"));
       cb.appendChild(el("p", "confirm-s", window.AkkSync.configured()
-        ? "삭제로 표시되어 함께 쓰는 장부와 시트에도 이력이 남습니다."
+        ? "삭제로 표시되어 함께 쓰는 장부에도 이력이 남습니다."
         : "이 폰에서 지워집니다."));
       var row = el("div", "sh-acts");
       var no = el("button", "btn-s", "취소");
@@ -967,9 +966,8 @@
     /* 1. 가족과 함께 */
     var c1 = card("가족과 함께 쓰기");
     if (window.AkkSync.configured()) {
-      var host = "구글 시트";
-      try { host = new URL(st.cfg.url).host; } catch (e) {}
-      c1.appendChild(kv("상태", st.phase === "ok" ? "연결됨" : st.phase === "syncing" ? "맞추는 중…" : "연결됨 (오프라인)", st.phase === "ok" ? "ok" : ""));
+      c1.appendChild(kv("상태", st.phase === "ok" ? (st.live ? "연결됨 · 실시간" : "연결됨") : st.phase === "syncing" ? "맞추는 중…" : "연결됨 (오프라인)", st.phase === "ok" ? "ok" : ""));
+      c1.appendChild(kv("방 번호", window.AkkSync.roomShort() + "…", "mono"));
       if (st.last) c1.appendChild(kv("마지막 동기화", stamp(new Date(st.last).toISOString())));
       c1.appendChild(kv("보낼 기록", st.pending ? st.pending + "건" : "없음"));
       var r1 = el("div", "set-acts");
@@ -983,12 +981,12 @@
       var inv = btn("🔗 가족 초대 링크 공유", "primary wide");
       inv.addEventListener("click", function () { shareInvite(); });
       c1.appendChild(inv);
-      c1.appendChild(el("p", "set-note", "초대 링크를 받은 가족은 앱을 열고 누구로 기록할지만 고르면 같은 장부에 합류합니다."));
+      c1.appendChild(el("p", "set-note", "초대 링크를 받은 가족은 앱을 열고 누구로 기록할지만 고르면 같은 장부에 실시간으로 함께 기록합니다."));
     } else {
       c1.appendChild(kv("상태", "이 기기에만 저장 중"));
-      c1.appendChild(el("p", "set-note", "지금도 모든 기록·결산이 이 폰에서 동작합니다. 가족과 같은 장부를 쓰려면 구글 시트를 한 번만 연결하세요."));
+      c1.appendChild(el("p", "set-note", "지금도 모든 기록·결산이 이 폰에서 동작합니다. 부부가 같은 장부를 쓰려면 버튼 한 번으로 가족 방을 만들 수 있어요."));
     }
-    var add = btn("👨‍👩‍👧 가족 추가 (구글 시트 연동)", "primary wide");
+    var add = btn(window.AkkSync.configured() ? "👨‍👩‍👧 가족 방 관리 · 초대 링크" : "👨‍👩‍👧 가족 방 만들기 (부부 공유)", "primary wide");
     add.addEventListener("click", function () { window.AkkWizard.open(); });
     c1.appendChild(add);
     box.appendChild(c1);
@@ -1024,7 +1022,7 @@
     addRow2.appendChild(inp);
     addRow2.appendChild(ab);
     c2.appendChild(addRow2);
-    c2.appendChild(el("p", "set-note", "기록할 때 고르는 이름입니다. 시트를 연결하면 이 목록이 가족에게도 전달됩니다."));
+    c2.appendChild(el("p", "set-note", "기록할 때 고르는 이름입니다. 가족 방에 연결하면 이 목록이 가족에게도 전달됩니다."));
     box.appendChild(c2);
 
     /* 3. 앱 정보 */
@@ -1054,7 +1052,7 @@
     wb.addEventListener("click", function () { confirmWipe(); });
     c5.appendChild(wb);
     c5.appendChild(el("p", "set-note", window.AkkSync.configured()
-      ? "이 폰에서만 지웁니다. 시트에 이미 보낸 기록은 남아 있어, 다음 동기화 때 다시 내려옵니다."
+      ? "이 폰에서만 지웁니다. 가족 방에 이미 올린 기록은 남아 있어, 다음 동기화 때 다시 내려옵니다."
       : "이 폰에 저장된 기록이 모두 사라집니다. 되돌릴 수 없어요."));
     box.appendChild(c5);
   }
@@ -1084,8 +1082,8 @@
     var w = $("askWrap");
     var body = $("askBody");
     clear(body);
-    body.appendChild(el("div", "sh-title", "구글 시트 연결을 해제할까요?"));
-    body.appendChild(el("p", "set-note", "이 폰의 기록은 그대로 남고, 앞으로 시트와 주고받지 않습니다. 다시 연결하려면 [가족 추가]를 누르면 됩니다."));
+    body.appendChild(el("div", "sh-title", "가족 방 연결을 해제할까요?"));
+    body.appendChild(el("p", "set-note", "이 폰의 기록은 그대로 남고, 앞으로 가족 방과 주고받지 않습니다. 다시 연결하려면 초대 링크를 다시 여는지 [가족 방 관리]를 누르면 됩니다."));
     var row = el("div", "sh-acts");
     var no = btn("취소");
     no.addEventListener("click", closeAsk);
@@ -1141,16 +1139,15 @@
 
   /* ---------------- invite link ---------------- */
   function inviteLink() {
-    var st = window.AkkSync.st;
-    if (!st.cfg.url || !st.cfg.token) return "";
-    var payload = { v: 1, u: st.cfg.url, t: st.cfg.token, m: S.members, o: S.who || S.members[0] || "나" };
+    var rid = window.AkkSync.roomId();
+    if (!rid) return "";
     var base = location.origin + location.pathname;
-    return base + "#connect=" + b64url(JSON.stringify(payload));
+    return base + "#room=" + rid;
   }
 
   function shareInvite() {
     var link = inviteLink();
-    if (!link) { toast("먼저 시트를 연결해 주세요"); return; }
+    if (!link) { toast("먼저 가족 방을 만들어 주세요"); return; }
     function copyFallback() {
       copyText(link).then(function (ok) {
         toast(ok ? "초대 링크를 복사했어요 · 가족에게 붙여넣어 보내세요" : link);
@@ -1167,35 +1164,45 @@
     copyFallback();
   }
 
-  /* ---------------- join (#connect=…) ---------------- */
-  function handleConnect() {
-    var m = /[#&]connect=([^&]+)/.exec(location.hash || "");
-    if (!m) return Promise.resolve(false);
-    var data = null;
-    try { data = JSON.parse(unb64url(m[1])); } catch (e) { data = null; }
-    if (!data || !data.u || !data.t) {
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  /* ---------------- join (#room=…) ---------------- */
+  function handleRoom() {
+    var hash = location.hash || "";
+    var m = /[#&]room=([A-Za-z0-9]+)/.exec(hash);
+    if (!m) {
+      if (/[#&]connect=/.test(hash)) {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+        toast("예전 초대 링크예요 · 새 초대 링크(#room=…)를 받아 주세요");
+      }
       return Promise.resolve(false);
     }
-    var members = (Array.isArray(data.m) ? data.m : []).map(function (x) { return String(x || "").trim(); })
-      .filter(function (x) { return x && x.length <= 12; });
-    if (!members.length) members = ["나"];
-    return window.AkkSync.save(data.u, data.t).then(function () {
+    var rid = m[1];
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (!window.AkkSync.roomValid(rid)) { toast("초대 링크가 올바르지 않아요"); return Promise.resolve(false); }
+    return window.AkkSync.save(rid).then(function () {
+      return window.AkkSync.roomMeta().catch(function () { return {}; });
+    }).then(function (meta) {
+      var members = (Array.isArray(meta.members) ? meta.members : [])
+        .map(function (x) { return String(x || "").trim(); })
+        .filter(function (x) { return x && x.length <= 12; })
+        .slice(0, 8);
+      if (!members.length) members = (S.members && S.members.length) ? S.members.slice(0, 8) : ["나"];
       S.members = members;
       return window.AkkDB.setMeta("members", members);
     }).then(function () {
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-      showJoin(members, data.o);
+      showJoin(S.members);
       return true;
+    }).catch(function (e) {
+      toast((e && e.message) ? e.message : "초대 링크로 연결하지 못했어요");
+      return false;
     });
   }
 
-  function showJoin(members, owner) {
+  function showJoin(members) {
     var body = $("joinBody");
     clear(body);
-    body.appendChild(el("div", "sh-kick", "가족 장부"));
+    body.appendChild(el("div", "sh-kick", "함께 쓰는 장부"));
     body.appendChild(el("div", "sh-title", "함께 쓰는 장부에 연결됐어요"));
-    body.appendChild(el("p", "set-note", "이제부터 기록이 가족의 구글 시트에 함께 쌓입니다. 누구로 기록할까요?"));
+    body.appendChild(el("p", "set-note", "이제 이 폰과 배우자 폰의 기록이 실시간으로 오갑니다. 누구로 기록할까요?"));
     var chips = el("div", "chips");
     members.forEach(function (m) {
       var b = el("button", "chip", m);
@@ -1238,6 +1245,7 @@
       setTimeout(function () { if (!w.classList.contains("on")) w.hidden = true; }, 240);
       return loadTxs();
     }).then(function () {
+      window.AkkSync.joinName(name);
       renderRecord();
       refresh();
       toast(name + "(으)로 합류했어요");
@@ -1428,6 +1436,9 @@
     requestPersist();
 
     window.AkkSync.on(function () { renderSync(); });
+    window.AkkSync.onData(function () {
+      loadTxs().then(function () { refresh(); }).catch(function () {});
+    });
 
     window.AkkDB.open().then(function () {
       return window.AkkSync.load();
@@ -1447,7 +1458,7 @@
       renderSync();
       refresh();
       registerSW();
-      return handleConnect();
+      return handleRoom();
     }).then(function (joined) {
       renderRecord();
       refresh();
@@ -1462,7 +1473,6 @@
 
   window.AkkApp = {
     APP_VERSION: APP_VERSION,
-    TEMPLATE_ID: TEMPLATE_ID,
     S: S,
     syncNow: syncNow,
     renderSettings: renderSettings,
