@@ -201,14 +201,15 @@
     }
   }
 
-  function syncNow() {
+  function syncNow(opts) {
+    var quiet = !!(opts && opts.quiet);
     if (!window.AkkSync.configured()) return Promise.resolve();
     return window.AkkSync.syncNow({ retry: true }).then(function () {
       return loadTxs();
     }).then(function () {
       refresh();
       var st = window.AkkSync.st;
-      if (st.phase === "off" && st.err) toast(st.err);
+      if (!quiet && st.phase === "off" && st.err) toast(st.err);
     });
   }
 
@@ -342,7 +343,7 @@
       renderRecord();
       refresh();
       toast((rec.kind === "expense" ? "지출 " : "수입 ") + won(rec.amount) + " 기록했어요");
-      if (window.AkkSync.configured()) syncNow();
+      if (window.AkkSync.configured()) syncNow({ quiet: true });
     }).catch(function (e) {
       toast("저장하지 못했어요 · " + (e && e.message ? e.message : e));
     });
@@ -657,7 +658,7 @@
       }).then(function () {
         refresh();
         toast("수정했어요");
-        if (window.AkkSync.configured()) syncNow();
+        if (window.AkkSync.configured()) syncNow({ quiet: true });
       });
     });
     acts.appendChild(cancel);
@@ -685,7 +686,7 @@
     }).then(function () {
       refresh();
       toast("삭제했어요");
-      if (cfg) syncNow();
+      if (cfg) syncNow({ quiet: true });
     });
   }
 
@@ -1150,14 +1151,20 @@
   function shareInvite() {
     var link = inviteLink();
     if (!link) { toast("먼저 시트를 연결해 주세요"); return; }
+    function copyFallback() {
+      copyText(link).then(function (ok) {
+        toast(ok ? "초대 링크를 복사했어요 · 가족에게 붙여넣어 보내세요" : link);
+      });
+    }
     if (navigator.share) {
       navigator.share({ title: "Akkiza 가족 장부", text: "우리 집 가계부에 함께 기록해요.", url: link })
-        .catch(function () {});
+        .catch(function (e) {
+          if (e && e.name === "AbortError") return;   /* 사용자가 공유를 닫음 */
+          copyFallback();
+        });
       return;
     }
-    copyText(link).then(function (ok) {
-      toast(ok ? "초대 링크를 복사했어요 · 가족에게 붙여넣어 보내세요" : link);
-    });
+    copyFallback();
   }
 
   /* ---------------- join (#connect=…) ---------------- */
@@ -1234,7 +1241,7 @@
       renderRecord();
       refresh();
       toast(name + "(으)로 합류했어요");
-      syncNow();
+      syncNow({ quiet: true });
     });
   }
 
