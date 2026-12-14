@@ -6,14 +6,16 @@
  *   2) 카드 문자 감지 규칙 만들기 (문자 수신 → HTTP 요청)
  *   3) 주소·내 방 코드 붙여넣기 + 연결 테스트
  *
- * 웹훅은 각자 자기 Google 계정에 배포한 Apps Script 웹 앱이라,
- * 앱을 쓰는 가족·지인은 각자 자기 방 ID만 넣으면 그대로 쓸 수 있습니다.
+ * 웹훅 주소는 앱에 들어 있지 않습니다. 쓰는 사람이 자기 Google 계정에 배포한
+ * Apps Script 웹 앱 주소를 3단계에서 직접 넣고, 그 값은 이 기기에만 저장됩니다.
  */
 (function (global) {
   "use strict";
 
-  /* 공용 카드문자 웹훅 (Apps Script 웹 앱 · 실행: 배포한 사용자 계정 / 액세스: 모든 사용자) */
-  var WEBHOOK = "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+  /* 카드문자 웹훅 주소 — 앱에는 기본값을 넣지 않는다.
+     쓰는 사람이 자기 Apps Script 웹 앱 주소를 3단계에서 넣고, 그 값은 이 기기(IndexedDB)에만 남는다. */
+  var WEBHOOK = "";
+  var WEBHOOK_KEY = "sms_webhook";
   var PLAY_URL = "https://play.google.com/store/apps/details?id=com.arlosoft.macrodroid";
   var DONE_KEY = "sms_setup_done";
   var SAMPLE = "[Web발신]삼성카드 승인 테스트 12/05 15:00 예시가맹점 4,200원 일시불";
@@ -52,9 +54,20 @@
 
   function loadState() {
     if (!global.AkkDB) return Promise.resolve();
-    return global.AkkDB.getMeta(DONE_KEY, false).then(function (v) {
+    return Promise.all([
+      global.AkkDB.getMeta(DONE_KEY, false),
+      global.AkkDB.getMeta(WEBHOOK_KEY, "")
+    ]).then(function (res) {
+      var v = res[0];
       done = v === true || v === "1" || v === 1;
+      WEBHOOK = String(res[1] || "").trim();
     }).catch(function () {});
+  }
+
+  function setWebhook(url) {
+    WEBHOOK = String(url || "").trim();
+    if (global.AkkDB) return global.AkkDB.setMeta(WEBHOOK_KEY, WEBHOOK).catch(function () {});
+    return Promise.resolve();
   }
 
   function markDone() {
@@ -199,18 +212,40 @@
   /* ── 3단계: 주소·본문 붙여넣기 + 테스트 ── */
   function renderStep3(scroll) {
     var card = el("section", "sms-step");
-    card.appendChild(el("div", "sms-step-h", "3 · 주소와 내 방 코드 붙여넣기"));
+    card.appendChild(el("div", "sms-step-h", "3 · 웹훅 주소와 내 방 코드 붙여넣기"));
 
     card.appendChild(el("div", "sms-lbl", "웹훅 주소 (MacroDroid의 URL 칸)"));
-    var urlBox = el("div", "wiz-link mono", WEBHOOK);
-    card.appendChild(urlBox);
-    var copyUrl = btn("주소 복사", "wide");
-    copyUrl.addEventListener("click", function () {
-      (app().copyText || function (t) { return Promise.resolve(false); })(WEBHOOK).then(function (ok) {
-        toast(ok ? "웹훅 주소를 복사했어요" : WEBHOOK);
+    if (WEBHOOK) {
+      card.appendChild(el("div", "wiz-link mono", WEBHOOK));
+      var copyUrl = btn("주소 복사", "wide");
+      copyUrl.addEventListener("click", function () {
+        (app().copyText || function (t) { return Promise.resolve(false); })(WEBHOOK).then(function (ok) {
+          toast(ok ? "웹훅 주소를 복사했어요" : WEBHOOK);
+        });
       });
-    });
-    card.appendChild(copyUrl);
+      card.appendChild(copyUrl);
+      var changeUrl = btn("다른 주소로 바꾸기");
+      changeUrl.addEventListener("click", function () { setWebhook("").then(render); });
+      card.appendChild(changeUrl);
+    } else {
+      var inp = document.createElement("input");
+      inp.type = "url";
+      inp.className = "wiz-input";
+      inp.id = "smsWebhook";
+      inp.placeholder = "https://script.google.com/macros/s/…/exec";
+      inp.autocomplete = "off";
+      inp.spellcheck = false;
+      card.appendChild(inp);
+      var saveUrl = btn("이 주소를 내 웹훅으로 저장", "primary wide");
+      saveUrl.addEventListener("click", function () {
+        var v = String(inp.value || "").trim();
+        if (!/^https:\/\/\S+$/.test(v)) { toast("https:// 로 시작하는 웹훅 주소를 넣어 주세요"); return; }
+        setWebhook(v).then(function () { toast("웹훅 주소를 저장했어요"); render(); });
+      });
+      card.appendChild(saveUrl);
+      card.appendChild(el("p", "set-note",
+        "이 앱에는 어떤 웹훅도 들어 있지 않습니다. 내 Google 계정에 배포한 Apps Script 웹 앱 주소를 넣어 주세요. 주소는 이 기기에만 저장되고 다른 곳으로 보내지 않습니다."));
+    }
 
     card.appendChild(el("div", "sms-lbl", "본문 (Content-Type: application/json)"));
     var bodyBox = el("div", "wiz-link mono sms-json", bodyText());
@@ -228,6 +263,7 @@
 
     var test = btn("🔎 연결 테스트 (샘플 문자로 1건)", "primary wide");
     test.addEventListener("click", function () { runTest(test); });
+    if (!WEBHOOK) { test.disabled = true; test.textContent = "웹훅 주소를 넣으면 테스트할 수 있어요"; }
     card.appendChild(test);
 
     var res = el("div", "sms-result");
@@ -248,6 +284,7 @@
     if (testing) return;
     var room = roomId();
     if (!room) { toast("가족 방을 먼저 연결해 주세요"); return; }
+    if (!WEBHOOK) { toast("웹훅 주소를 먼저 넣어 주세요"); return; }
     testing = true;
     button.disabled = true;
     var old = button.textContent;
@@ -311,7 +348,7 @@
   }
 
   global.AkkSms = {
-    WEBHOOK: WEBHOOK,
+    getWebhook: function () { return WEBHOOK; },
     PLAY_URL: PLAY_URL,
     open: open,
     close: close,

@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "2.1.0";
+  var APP_VERSION = "2.1.1";
   var SINCE = "2026-01-01";
 
   var CATS = {

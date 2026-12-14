@@ -5,17 +5,17 @@
  * - Firebase(Firestore) 요청은 다른 출처(gstatic·googleapis)라 여기서 건드리지 않는다.
  * - 새 버전은 조용히 기다렸다가 설정의 [새 버전 적용]을 눌렀을 때만 갈아끼운다.
  */
-var CACHE_NAME = "akkiza-v2.1.0";
+var CACHE_NAME = "akkiza-v2.1.1";
 
 var SHELL = [
   "./",
   "./index.html",
-  "./style.css?v=2.1.0",
-  "./db.js?v=2.1.0",
-  "./sync.js?v=2.1.0",
-  "./wizard.js?v=2.1.0",
-  "./sms.js?v=2.1.0",
-  "./app.js?v=2.1.0",
+  "./style.css?v=2.1.1",
+  "./db.js?v=2.1.1",
+  "./sync.js?v=2.1.1",
+  "./wizard.js?v=2.1.1",
+  "./sms.js?v=2.1.1",
+  "./app.js?v=2.1.1",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

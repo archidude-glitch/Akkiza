@@ -457,6 +457,10 @@
   .wiz-link{font-size:10.5px;line-height:1.5;color:var(--muted);word-break:break-all;background:var(--sunken);border-radius:9px;padding:9px 11px;margin:8px 0}
   .wiz-link.small{font-size:10px;margin:6px 0 8px}
   .wiz-link.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .wiz-input{width:100%;box-sizing:border-box;padding:12px 13px;border:1px solid var(--rule);border-radius:11px;background:var(--sunken);color:var(--ink);font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+  .wiz-input:focus{outline:none;border-color:var(--gold)}
+  .wiz-input::placeholder{color:var(--muted)}
+  .wiz-scroll .btn-s:disabled{opacity:.45;cursor:default}
   .wiz-foot{display:flex;gap:9px;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:0 0 auto;background:var(--sheet)}
   .wiz-foot .btn-s{flex:1 1 auto;text-align:center;padding:13px}
   .wiz-acc{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
